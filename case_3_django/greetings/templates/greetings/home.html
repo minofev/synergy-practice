@@ -1,0 +1,37 @@
+{% load static %}
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Знакомство</title>
+  <link rel="stylesheet" href="{% static 'greetings/style.css' %}">
+</head>
+<body>
+  <main>
+    <section class="intro">
+      <p class="eyebrow">Django-приложение</p>
+      {% if visitor %}
+        <h1>Привет,<br><span>{{ visitor.name }}</span>!</h1>
+        <p class="lead">Ваше имя сохранено. Можно познакомиться ещё с кем-нибудь.</p>
+      {% else %}
+        <h1>Давайте<br><span>познакомимся</span></h1>
+        <p class="lead">Введите имя — приложение сохранит его и поприветствует вас.</p>
+      {% endif %}
+    </section>
+
+    <section class="form-panel">
+      <form method="post" novalidate>
+        {% csrf_token %}
+        <label for="{{ form.name.id_for_label }}">Ваше имя</label>
+        {{ form.name }}
+        {% if form.name.errors %}
+          <div class="error" role="alert">{{ form.name.errors.0 }}</div>
+        {% endif %}
+        <button type="submit">Поздороваться</button>
+      </form>
+      <p class="note">Имя хранится в локальной базе SQLite.</p>
+    </section>
+  </main>
+</body>
+</html>
