@@ -27,7 +27,7 @@ class HomeViewTests(TestCase):
     def test_empty_name_is_not_saved(self) -> None:
         response = self.client.post(self.url, {"name": "   "})
         self.assertEqual(Visitor.objects.count(), 0)
-        self.assertContains(response, "Введите имя")
+        self.assertFormError(response.context["form"], "name", "Введите имя.")
 
     def test_post_without_csrf_is_rejected(self) -> None:
         csrf_client = Client(enforce_csrf_checks=True)

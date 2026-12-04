@@ -7,6 +7,7 @@ class VisitorForm(forms.ModelForm):
     class Meta:
         model = Visitor
         fields = ("name",)
+        error_messages = {"name": {"required": "Введите имя."}}
         widgets = {
             "name": forms.TextInput(
                 attrs={
