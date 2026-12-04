@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Счётчик</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="counter-card">
+    <p class="label">Диапазон от −10 до 10</p>
+    <h1>Счётчик</h1>
+
+    <output id="result" class="result result--zero" aria-live="polite">0</output>
+
+    <div class="controls">
+      <button id="minus" type="button" aria-label="Уменьшить значение">−</button>
+      <button id="plus" type="button" aria-label="Увеличить значение">+</button>
+    </div>
+
+    <p id="message" class="message" role="status" aria-live="polite"></p>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>

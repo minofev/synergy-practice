@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Калькулятор</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="calculator">
+    <header>
+      <p>Четыре действия</p>
+      <h1>Калькулятор</h1>
+    </header>
+
+    <form id="calculator-form">
+      <div class="inputs">
+        <label>
+          Первое число
+          <input id="first-number" type="text" inputmode="decimal" autocomplete="off" placeholder="Например, 12.5">
+        </label>
+        <label>
+          Второе число
+          <input id="second-number" type="text" inputmode="decimal" autocomplete="off" placeholder="Например, 4">
+        </label>
+      </div>
+
+      <fieldset>
+        <legend>Выберите операцию</legend>
+        <div class="operations">
+          <button type="button" data-operation="sum">Сумма <span>+</span></button>
+          <button type="button" data-operation="subtract">Разность <span>−</span></button>
+          <button type="button" data-operation="multiply">Произведение <span>×</span></button>
+          <button type="button" data-operation="divide">Деление <span>÷</span></button>
+        </div>
+      </fieldset>
+    </form>
+
+    <section class="display" aria-live="polite">
+      <span>Результат</span>
+      <output id="result">—</output>
+    </section>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
