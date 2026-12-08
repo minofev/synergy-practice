@@ -4,6 +4,8 @@ const result = document.querySelector("#result");
 const display = document.querySelector(".display");
 const operationButtons = document.querySelectorAll("[data-operation]");
 
+const NUMBER_PATTERN = /^[-+]?\d+(\.\d+)?$/;
+
 const operations = {
   sum: (first, second) => first + second,
   subtract: (first, second) => first - second,
@@ -22,11 +24,10 @@ function readNumber(input) {
     throw new Error("Введите оба числа");
   }
 
-  const number = Number(normalizedValue);
-  if (!Number.isFinite(number)) {
+  if (!NUMBER_PATTERN.test(normalizedValue)) {
     throw new Error("В полях должны быть только числа");
   }
-  return number;
+  return Number(normalizedValue);
 }
 
 function calculate(operationName) {
