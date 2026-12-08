@@ -21,9 +21,10 @@ cd case_1_birthday
 python birthday.py
 ```
 
-Тесты:
+Тесты (нужен пакет `pytest`):
 
 ```shell
+pip install pytest
 python -m pytest
 ```
 
