@@ -12,6 +12,16 @@ WEEKDAYS = (
     "воскресенье",
 )
 
+WEEKDAYS_ACCUSATIVE = (
+    "в понедельник",
+    "во вторник",
+    "в среду",
+    "в четверг",
+    "в пятницу",
+    "в субботу",
+    "в воскресенье",
+)
+
 DIGITS = {
     "0": (" *** ", "*   *", "*   *", "*   *", " *** "),
     "1": ("  *  ", " **  ", "  *  ", "  *  ", " *** "),
@@ -29,6 +39,14 @@ DIGITS = {
 
 def weekday_name(birth_date: date) -> str:
     return WEEKDAYS[birth_date.weekday()]
+
+
+def years_word(age: int) -> str:
+    if age % 10 == 1 and age % 100 != 11:
+        return "год"
+    if 2 <= age % 10 <= 4 and not 12 <= age % 100 <= 14:
+        return "года"
+    return "лет"
 
 
 def is_leap_year(year: int) -> bool:
@@ -69,10 +87,11 @@ def read_birth_date() -> date:
 def main() -> None:
     birth_date = read_birth_date()
     leap_description = "високосным" if is_leap_year(birth_date.year) else "невисокосным"
+    age = calculate_age(birth_date)
 
-    print(f"\nВы родились в {weekday_name(birth_date)}.")
+    print(f"\nВы родились {WEEKDAYS_ACCUSATIVE[birth_date.weekday()]}.")
     print(f"{birth_date.year} год был {leap_description}.")
-    print(f"Ваш возраст: {calculate_age(birth_date)}.")
+    print(f"Ваш возраст: {age} {years_word(age)}.")
     print("\nДата рождения на электронном табло:\n")
     print(render_date(birth_date))
 

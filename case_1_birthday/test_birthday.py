@@ -2,11 +2,19 @@ from datetime import date
 
 import pytest
 
-from birthday import calculate_age, is_leap_year, render_date, weekday_name
+from birthday import calculate_age, is_leap_year, render_date, weekday_name, years_word
 
 
 def test_weekday_name() -> None:
     assert weekday_name(date(2000, 1, 1)) == "суббота"
+
+
+@pytest.mark.parametrize(
+    ("age", "expected"),
+    [(1, "год"), (21, "год"), (11, "лет"), (3, "года"), (14, "лет"), (25, "лет"), (0, "лет")],
+)
+def test_years_word(age: int, expected: str) -> None:
+    assert years_word(age) == expected
 
 
 @pytest.mark.parametrize(
